@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher QR Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<h2>Teacher - Generate QR</h2>
+
+<input id="class" placeholder="Enter Class (III-CSE)">
+<br><br>
+
+<button onclick="generateQR()">Generate QR</button>
+
+<div id="qrcode"></div>
+
+<script>
+function generateQR() {
+    var cls = document.getElementById("class").value;
+    var date = new Date().toISOString().split('T')[0];
+
+    // 🔥 IMPORTANT: Put your student page link
+    var baseURL = "https://golden-cocada-0282f7.netlify.app/student.html";
+
+    var fullURL = baseURL + "?class=" + cls + "&date=" + date;
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: fullURL,
+        width: 200,
+        height: 200
+    });
+}
+</script>
+
+</body>
+</html>
